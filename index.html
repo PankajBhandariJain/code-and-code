@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Code and Code</title>
+</head>
+
+<body style="margin:0; font-family:sans-serif; background:#0f172a; color:white;">
+
+  <div style="background:#020617; padding:15px 30px; display:flex; justify-content:space-between; align-items:center;">
+    <h2 style="margin:0;">Code and Code 🚀</h2>
+    <div>
+      <button onclick="showIntro()" style="margin-right:10px; padding:8px 14px; border:none; border-radius:10px;">About</button>
+      <button onclick="goHome()" style="margin-right:10px; padding:8px 14px; border:none; border-radius:10px;">Home</button>
+      <span id="navLessons">Lessons: 0</span> |
+      <span id="navScore">Score: 0/2</span> |
+      <span id="navLevel">Level: Beginner</span>
+    </div>
+  </div>
+
+  <div id="intro" style="display:flex; justify-content:center; align-items:center; min-height:90vh; padding:40px;">
+    <div style="background:#1e293b; padding:40px; border-radius:28px; max-width:800px; box-shadow:0 10px 30px rgba(0,0,0,0.5); text-align:center;">
+      <h1 style="font-size:46px; margin-bottom:10px;">Welcome to Code and Code</h1>
+      <p style="font-size:20px; color:#cbd5e1;">A fun Python learning app for kids.</p>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:30px;">
+        <div style="background:#0f172a; padding:20px; border-radius:18px;">
+          <h3>📘 Learn</h3>
+          <p style="color:#cbd5e1;">Simple lessons.</p>
+        </div>
+        <div style="background:#0f172a; padding:20px; border-radius:18px;">
+          <h3>🧠 Quiz</h3>
+          <p style="color:#cbd5e1;">Test your skills.</p>
+        </div>
+        <div style="background:#0f172a; padding:20px; border-radius:18px;">
+          <h3>🏆 Level Up</h3>
+          <p style="color:#cbd5e1;">Unlock progress.</p>
+        </div>
+      </div>
+
+      <button onclick="goHome()" style="margin-top:25px; padding:14px 28px; border:none; border-radius:14px; background:linear-gradient(45deg,#3b82f6,#06b6d4); color:white;">
+        Get Started
+      </button>
+    </div>
+  </div>
+
+  <div id="home" style="display:none; justify-content:center; align-items:center; height:90vh;">
+    <div style="text-align:center; background:#1e293b; padding:40px; border-radius:24px; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+      <h1 style="font-size:42px;">Start Learning</h1>
+      <p style="color:#cbd5e1;">Enter your name to begin</p>
+
+      <input id="nameInput" placeholder="Enter your name"
+        style="padding:12px; border-radius:10px; border:none; width:220px;" />
+
+      <br><br>
+
+      <button onclick="startLearning()" style="padding:14px 24px; border:none; border-radius:12px; background:linear-gradient(45deg,#3b82f6,#06b6d4); color:white;">
+        Start Learning
+      </button>
+
+      <br><br>
+
+      <button onclick="continueProgress()" style="padding:12px 20px; border:none; border-radius:12px;">
+        Continue Progress
+      </button>
+
+      <br><br>
+
+      <button onclick="resetProgress()" style="padding:12px 20px; border:none; border-radius:12px; background:#ef4444; color:white;">
+        Reset Progress
+      </button>
+    </div>
+  </div>
+
+  <div id="lesson" style="display:none; padding:40px;"></div>
+
+  <script>
+    let score = 0;
+    let lessonsCompleted = 0;
+    let userName = "";
+    let currentStep = "intro";
+    let answered = false;
+
+    function getLevel() {
+      if (score >= 2 && lessonsCompleted >= 4) {
+        return "Python Rookie 🏆";
+      }
+      if (lessonsCompleted >= 2) {
+        return "Learning Starter ⭐";
+      }
+      return "Beginner";
+    }
+
+    function save() {
+      localStorage.setItem("userName", userName);
+      localStorage.setItem("score", score);
+      localStorage.setItem("lessonsCompleted", lessonsCompleted);
+      localStorage.setItem("currentStep", currentStep);
+    }
+
+    function load() {
+      userName = localStorage.getItem("userName") || "";
+      score = Number(localStorage.getItem("score")) || 0;
+      lessonsCompleted = Number(localStorage.getItem("lessonsCompleted")) || 0;
+      currentStep = localStorage.getItem("currentStep") || "intro";
+      updateNav();
+    }
+
+    function updateNav() {
+      document.getElementById("navLessons").innerText = "Lessons: " + lessonsCompleted;
+      document.getElementById("navScore").innerText = "Score: " + score + "/2";
+      document.getElementById("navLevel").innerText = "Level: " + getLevel();
+    }
+
+    function hideAll() {
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("home").style.display = "none";
+      document.getElementById("lesson").style.display = "none";
+    }
+
+    function card(content) {
+      return `
+        <div style="background:#1e293b; padding:30px; border-radius:24px; max-width:700px; margin:auto; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+          ${content}
+        </div>
+      `;
+    }
+
+    function btn(text, action) {
+      return `
+        <button onclick="${action}" style="margin-top:20px; padding:14px 24px; border:none; border-radius:12px; background:linear-gradient(45deg,#3b82f6,#06b6d4); color:white; cursor:pointer;">
+          ${text}
+        </button>
+      `;
+    }
+
+    function showIntro() {
+      currentStep = "intro";
+      save();
+      hideAll();
+      document.getElementById("intro").style.display = "flex";
+    }
+
+    function goHome() {
+      currentStep = "home";
+      save();
+      hideAll();
+      document.getElementById("home").style.display = "flex";
+    }
+
+    function showPage(html) {
+      hideAll();
+      document.getElementById("lesson").style.display = "block";
+      document.getElementById("lesson").innerHTML = html;
+    }
+
+    function startLearning() {
+      userName = document.getElementById("nameInput").value || "Student";
+      score = 0;
+      lessonsCompleted = 0;
+      currentStep = "l1";
+      save();
+      updateNav();
+      showL1();
+    }
+
+    function continueProgress() {
+      load();
+
+      if (currentStep === "intro") showIntro();
+      else if (currentStep === "home") goHome();
+      else if (currentStep === "l1") showL1();
+      else if (currentStep === "l2") showL2();
+      else if (currentStep === "q1") showQ1();
+      else if (currentStep === "l3") showL3();
+      else if (currentStep === "l4") showL4();
+      else if (currentStep === "q2") showQ2();
+      else showDashboard();
+    }
+
+    function showL1() {
+      currentStep = "l1";
+      save();
+
+      showPage(`
+        <h1>Lesson 1: What is Python?</h1>
+        ${card(`
+          <p style="font-size:20px;">Python is a programming language.</p>
+          <p style="color:#cbd5e1;">We use Python to tell computers what to do.</p>
+          ${btn("Next", "showL2()")}
+        `)}
+      `);
+    }
+
+    function showL2() {
+      lessonsCompleted = 1;
+      currentStep = "l2";
+      save();
+      updateNav();
+
+      showPage(`
+        <h1>Lesson 2: Variables</h1>
+        ${card(`
+          <p style="font-size:20px;">Variables are used to store data.</p>
+          <p style="color:#cbd5e1;">Example: <b>name = "Dhruv"</b></p>
+          ${btn("Start Quiz 1", "showQ1()")}
+        `)}
+      `);
+    }
+
+    function showQ1() {
+      answered = false;
+      lessonsCompleted = 2;
+      currentStep = "q1";
+      save();
+      updateNav();
+
+      showPage(`
+        <h1>Quiz 1 🧠</h1>
+        ${card(`
+          <p style="font-size:20px;">What is Python?</p>
+          ${btn("A. A programming language", "answerQ1('a')")}
+          ${btn("B. A snake only", "answerQ1('b')")}
+          <p id="result" style="font-size:20px; margin-top:20px;"></p>
+          <div id="nextButton"></div>
+        `)}
+      `);
+    }
+
+    function answerQ1(answer) {
+      if (answered) return;
+      answered = true;
+
+      if (answer === "a") {
+        score++;
+        document.getElementById("result").innerText = "Correct 🎉";
+      } else {
+        document.getElementById("result").innerText = "Wrong";
+      }
+
+      save();
+      updateNav();
+      document.getElementById("nextButton").innerHTML = btn("Next Lesson", "showL3()");
+    }
+
+    function showL3() {
+      lessonsCompleted = 3;
+      currentStep = "l3";
+      save();
+      updateNav();
+
+      showPage(`
+        <h1>Lesson 3: Print Statement</h1>
+        ${card(`
+          <p style="font-size:20px;">print() shows output on the screen.</p>
+          <p style="color:#cbd5e1;">Example: <b>print("Hello World")</b></p>
+          ${btn("Next", "showL4()")}
+        `)}
+      `);
+    }
+
+    function showL4() {
+      lessonsCompleted = 4;
+      currentStep = "l4";
+      save();
+      updateNav();
+
+      showPage(`
+        <h1>Lesson 4: Strings</h1>
+        ${card(`
+          <p style="font-size:20px;">Strings are text in Python.</p>
+          <p style="color:#cbd5e1;">Example: <b>"Code and Code"</b></p>
+          ${btn("Start Quiz 2", "showQ2()")}
+        `)}
+      `);
+    }
+
+    function showQ2() {
+      answered = false;
+      currentStep = "q2";
+      save();
+
+      showPage(`
+        <h1>Quiz 2 🧠</h1>
+        ${card(`
+          <p style="font-size:20px;">What is a string?</p>
+          ${btn("A. Text", "answerQ2('a')")}
+          ${btn("B. A number", "answerQ2('b')")}
+          <p id="result" style="font-size:20px; margin-top:20px;"></p>
+          <div id="nextButton"></div>
+        `)}
+      `);
+    }
+
+    function answerQ2(answer) {
+      if (answered) return;
+      answered = true;
+
+      if (answer === "a") {
+        score++;
+        document.getElementById("result").innerText = "Correct 🎉";
+      } else {
+        document.getElementById("result").innerText = "Wrong";
+      }
+
+      save();
+      updateNav();
+      document.getElementById("nextButton").innerHTML = btn("View Dashboard", "showDashboard()");
+    }
+
+    function showDashboard() {
+      currentStep = "dashboard";
+      save();
+      updateNav();
+
+      showPage(`
+        <h1>Dashboard 📊</h1>
+        ${card(`
+          <h2>Welcome ${userName}</h2>
+          <p style="font-size:20px;">Lessons completed: ${lessonsCompleted}/4</p>
+          <p style="font-size:20px;">Score: ${score}/2</p>
+          <p style="font-size:20px;">Level: <b>${getLevel()}</b></p>
+          <p style="color:#cbd5e1;">${score === 2 ? "Amazing! You completed the beginner course perfectly." : "Good start! Try again to get full score."}</p>
+        `)}
+      `);
+    }
+
+    function resetProgress() {
+      localStorage.clear();
+      score = 0;
+      lessonsCompleted = 0;
+      userName = "";
+      currentStep = "intro";
+      updateNav();
+      showIntro();
+    }
+
+    load();
+    if (currentStep === "intro") showIntro();
+    else goHome();
+  </script>
+
+</body>
+</html>
