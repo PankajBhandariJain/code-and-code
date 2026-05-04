@@ -1,331 +1,12 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "code-and-code-progress-v1";
-  function getTodayISO() {
-    return new Date().toISOString().slice(0, 10);
-  }
-
-  const course = {
-    level: "Beginner",
-    chapters: [
-      {
-        id: "python-intro",
-        title: "Chapter 1: Introduction to Python",
-        lessons: [
-          {
-            title: "Lesson 1: What is Python?",
-            content: [
-              "Python is a popular programming language. It was created by Guido van Rossum, and released in 1991.",
-              "It is used for web development, software development, mathematics, and system scripting.",
-              "Python can create web apps, automate workflows, connect to databases, handle files, big data, and complex mathematics.",
-              "Python works on Windows, Mac, Linux, Raspberry Pi, etc.",
-              "Python has simple readable syntax similar to English.",
-              "Python uses new lines and indentation instead of semicolons and curly brackets.",
-              "The tutorial uses Python 3."
-            ]
-          },
-          {
-            title: "Lesson 2: Variables",
-            content: [
-              "Variables store data values in memory.",
-              "In Python, you create a variable by assigning a value: name = 'Ava'.",
-              "You can store numbers, text, and more in variables.",
-              "Clear variable names make your code easier to understand."
-            ]
-          },
-          {
-            title: "Lesson 3: print()",
-            content: [
-              "print() is used to show output on the screen.",
-              "Example: print('Hello, Python!')",
-              "You can print variables too: print(name).",
-              "print() is one of the most important beginner tools."
-            ]
-          },
-          {
-            title: "Lesson 4: Strings",
-            content: [
-              "A string is text data, written inside quotes.",
-              "Examples: 'Python', \"Learning\".",
-              "Strings can be combined and formatted.",
-              "Many beginner programs rely heavily on string operations."
-            ]
-          }
-        ],
-        quiz: [
-          {
-            q: "Who created Python?",
-            options: ["Guido van Rossum", "Dennis Ritchie", "Bjarne Stroustrup", "James Gosling"],
-            answer: 0
-          },
-          {
-            q: "In which year was Python released?",
-            options: ["1985", "1991", "2001", "2010"],
-            answer: 1
-          },
-          {
-            q: "Which Python version are we using in this tutorial?",
-            options: ["Python 1", "Python 2", "Python 3", "Python 5"],
-            answer: 2
-          },
-          {
-            q: "Python is commonly used for:",
-            options: ["Web development", "Mathematics", "Automation", "All of these"],
-            answer: 3
-          },
-          {
-            q: "Python syntax is similar to:",
-            options: ["English language", "Alien language", "Only numbers", "Machine code"],
-            answer: 0
-          },
-          {
-            q: "Python uses what to define code blocks?",
-            options: ["Curly brackets", "Indentation", "Emojis", "Semicolons only"],
-            answer: 1
-          },
-          {
-            q: "Which one is a variable example?",
-            options: ["name = 'Dhruv'", "print", "Python", "1991"],
-            answer: 0
-          },
-          {
-            q: "Which function shows output on screen?",
-            options: ["show()", "display()", "print()", "speak()"],
-            answer: 2
-          },
-          {
-            q: "Which one is a string?",
-            options: ["123", "'Hello'", "True", "10.5"],
-            answer: 1
-          },
-          {
-            q: "Why is Python good for beginners?",
-            options: ["Simple syntax", "Readable code", "Fast prototyping", "All of these"],
-            answer: 3
-          }
-        ]
-      },
-      {
-        id: "python-basic",
-        title: "Chapter 2: Basic Python",
-        lessons: [
-          {
-            title: "Lesson 1: print()",
-            content: [
-              "print() is used to display output on the screen."
-            ]
-          },
-          {
-            title: "Lesson 2: Strings",
-            content: [
-              "Strings are text written inside quotes like \"Hello\"."
-            ]
-          }
-        ],
-        quiz: [
-          {
-            q: "What does print() do in Python?",
-            options: ["Deletes data", "Displays output", "Creates a loop", "Imports modules"],
-            answer: 1
-          },
-          {
-            q: "Which is a valid string?",
-            options: ["123", "True", "\"Hello\"", "None"],
-            answer: 2
-          },
-          {
-            q: "How are strings usually written?",
-            options: ["Inside quotes", "Inside brackets", "Without symbols", "Only in numbers"],
-            answer: 0
-          },
-          {
-            q: "Which function can show a string on screen?",
-            options: ["input()", "print()", "len()", "type()"],
-            answer: 1
-          }
-        ]
-      },
-      {
-        id: "python-data-types",
-        title: "Chapter 3: Python Data Types",
-        lessons: [
-          {
-            title: "Lesson 1: Numbers",
-            content: [
-              "Numbers in Python can be integers or decimals.",
-              "Example: age = 12, price = 99.5"
-            ]
-          },
-          {
-            title: "Lesson 2: Booleans",
-            content: [
-              "Booleans store True or False values.",
-              "Example: is_student = True"
-            ]
-          },
-          {
-            title: "Lesson 3: Lists",
-            content: [
-              "Lists store multiple values in one variable.",
-              "Example: fruits = [\"apple\", \"banana\", \"mango\"]"
-            ]
-          }
-        ],
-        quiz: [
-          {
-            q: "Which one is a number?",
-            options: ["\"Hello\"", "25", "True", "\"Apple\""],
-            answer: 1
-          },
-          {
-            q: "What values can a Boolean store?",
-            options: ["Yes/No", "True/False", "Big/Small", "Text/Number"],
-            answer: 1
-          },
-          {
-            q: "Which one is a list?",
-            options: ["name = \"Dhruv\"", "age = 12", "fruits = [\"apple\", \"banana\"]", "is_ready = True"],
-            answer: 2
-          }
-        ]
-      }
-    ]
-  };
-
-  const state = loadState();
-
-  function defaultState() {
-    return {
-      studentName: "",
-      xp: 0,
-      streak: 0,
-      lastStudyDate: "",
-      lastDailyRewardDate: "",
-      completedLessons: [],
-      currentLessonIndex: 0,
-      quiz: {
-        active: false,
-        index: 0,
-        score: 0,
-        answeredCurrent: false
-      },
-      chapterCompleted: false,
-      currentChapter: 0,
-      unlockedChapters: [0],
-      lessonsView: "chapters",
-      chapterProgress: course.chapters.map(function () {
-        return {
-          completedLessons: [],
-          currentLessonIndex: 0,
-          quiz: {
-            active: false,
-            index: 0,
-            score: 0,
-            answeredCurrent: false
-          },
-          completed: false
-        };
-      })
-    };
-  }
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        return defaultState();
-      }
-      const parsed = JSON.parse(raw);
-      return sanitizeState(parsed);
-    } catch (error) {
-      console.error("Failed to load saved state:", error);
-      return defaultState();
-    }
-  }
-
-  function sanitizeState(input) {
-    const safe = defaultState();
-    if (!input || typeof input !== "object") return safe;
-
-    safe.studentName = typeof input.studentName === "string" ? input.studentName : "";
-    safe.xp = Number.isFinite(input.xp) ? Math.max(0, input.xp) : 0;
-    safe.streak = Number.isFinite(input.streak) ? Math.max(0, input.streak) : 0;
-    safe.lastStudyDate = typeof input.lastStudyDate === "string" ? input.lastStudyDate : "";
-    safe.lastDailyRewardDate = typeof input.lastDailyRewardDate === "string" ? input.lastDailyRewardDate : "";
-    safe.completedLessons = Array.isArray(input.completedLessons)
-      ? input.completedLessons.filter((n) => Number.isInteger(n) && n >= 0 && n < course.chapters[0].lessons.length)
-      : [];
-    safe.currentLessonIndex = Number.isInteger(input.currentLessonIndex)
-      ? Math.min(Math.max(input.currentLessonIndex, 0), course.chapters[0].lessons.length - 1)
-      : 0;
-    safe.chapterCompleted = Boolean(input.chapterCompleted);
-    safe.currentChapter = Number.isInteger(input.currentChapter)
-      ? Math.min(Math.max(input.currentChapter, 0), course.chapters.length - 1)
-      : 0;
-    safe.lessonsView = input.lessonsView === "content" ? "content" : "chapters";
-
-    const unlocked = Array.isArray(input.unlockedChapters)
-      ? input.unlockedChapters.filter((n) => Number.isInteger(n) && n >= 0 && n < course.chapters.length)
-      : [0];
-    safe.unlockedChapters = unlocked.length ? Array.from(new Set(unlocked)) : [0];
-    if (!safe.unlockedChapters.includes(0)) safe.unlockedChapters.unshift(0);
-
-    if (input.quiz && typeof input.quiz === "object") {
-      safe.quiz.active = Boolean(input.quiz.active);
-      safe.quiz.index = Number.isInteger(input.quiz.index)
-        ? Math.min(Math.max(input.quiz.index, 0), course.chapters[0].quiz.length - 1)
-        : 0;
-      safe.quiz.score = Number.isFinite(input.quiz.score)
-        ? Math.min(Math.max(input.quiz.score, 0), course.chapters[0].quiz.length)
-        : 0;
-      safe.quiz.answeredCurrent = Boolean(input.quiz.answeredCurrent);
-    }
-
-    if (Array.isArray(input.chapterProgress)) {
-      safe.chapterProgress = course.chapters.map(function (chapter, chapterIndex) {
-        const source = input.chapterProgress[chapterIndex];
-        if (!source || typeof source !== "object") {
-          return safe.chapterProgress[chapterIndex];
-        }
-        const completedLessons = Array.isArray(source.completedLessons)
-          ? source.completedLessons.filter((n) => Number.isInteger(n) && n >= 0 && n < chapter.lessons.length)
-          : [];
-        return {
-          completedLessons: completedLessons,
-          currentLessonIndex: Number.isInteger(source.currentLessonIndex)
-            ? Math.min(Math.max(source.currentLessonIndex, 0), chapter.lessons.length - 1)
-            : 0,
-          quiz: {
-            active: Boolean(source.quiz && source.quiz.active),
-            index: Number.isInteger(source.quiz && source.quiz.index)
-              ? Math.min(Math.max(source.quiz.index, 0), chapter.quiz.length - 1)
-              : 0,
-            score: Number.isFinite(source.quiz && source.quiz.score)
-              ? Math.min(Math.max(source.quiz.score, 0), chapter.quiz.length)
-              : 0,
-            answeredCurrent: Boolean(source.quiz && source.quiz.answeredCurrent)
-          },
-          completed: Boolean(source.completed)
-        };
-      });
-    } else {
-      safe.chapterProgress[0] = {
-        completedLessons: safe.completedLessons.slice(),
-        currentLessonIndex: safe.currentLessonIndex,
-        quiz: {
-          active: safe.quiz.active,
-          index: safe.quiz.index,
-          score: safe.quiz.score,
-          answeredCurrent: safe.quiz.answeredCurrent
-        },
-        completed: safe.chapterCompleted
-      };
-    }
-
-    syncLegacyChapterFields(safe);
-    return safe;
-  }
+  const course = window.COURSE_DATA;
+  const state = window.appState;
+  const defaultState = window.defaultState;
+  const saveState = window.saveState;
+  const getTodayISO = window.getTodayISO;
+  const syncLegacyChapterFields = window.syncLegacyChapterFields;
 
   function getChapter(index) {
     return course.chapters[index] || course.chapters[0];
@@ -340,27 +21,6 @@
       state.chapterProgress[state.currentChapter] = defaultState().chapterProgress[state.currentChapter];
     }
     return state.chapterProgress[state.currentChapter];
-  }
-
-  function syncLegacyChapterFields(targetState) {
-    const chapterOne = targetState.chapterProgress[0];
-    targetState.completedLessons = chapterOne.completedLessons.slice();
-    targetState.currentLessonIndex = chapterOne.currentLessonIndex;
-    targetState.quiz = {
-      active: chapterOne.quiz.active,
-      index: chapterOne.quiz.index,
-      score: chapterOne.quiz.score,
-      answeredCurrent: chapterOne.quiz.answeredCurrent
-    };
-    targetState.chapterCompleted = chapterOne.completed;
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (error) {
-      console.error("Failed to save state:", error);
-    }
   }
 
   function setPage(page) {
@@ -552,10 +212,10 @@
       const completed = progress.completedLessons.includes(progress.currentLessonIndex);
       lessonsPage.innerHTML = `
         <div class="grid">
-          <div class="card col-8">
+          <div class="card col-8 lesson-main-card">
             <h2>${course.level} - ${chapter.title}</h2>
             <h3>${lesson.title}</h3>
-            ${lesson.content.map((line) => "<p>" + escapeHtml(line) + "</p>").join("")}
+            <div class="lesson-body">${lesson.content.map((line) => "<p>" + escapeHtml(line) + "</p>").join("")}</div>
             <div class="progress-wrap">
               <div class="progress-fill" style="width:${progressPercent()}%"></div>
             </div>
@@ -564,11 +224,11 @@
             <button class="button secondary" id="nextLessonBtn">Next Lesson</button>
             <button class="button secondary" id="backToChaptersBtn">Back to Chapters</button>
           </div>
-          <div class="card col-4">
+          <div class="card col-4 lesson-aside-card">
             <h3>Lesson Navigator</h3>
             ${chapter.lessons.map((l, i) => {
               const done = progress.completedLessons.includes(i) ? "Yes" : "No";
-              return "<p class='muted'>" + escapeHtml(l.title) + " - Completed: " + done + "</p>";
+              return "<p class='lesson-nav-row muted'>" + escapeHtml(l.title) + " - Completed: " + done + "</p>";
             }).join("")}
           </div>
         </div>
@@ -612,7 +272,7 @@
     const progress = getCurrentProgress();
     lessonsPage.innerHTML = `
       <div class="grid">
-        <div class="card col-8">
+        <div class="card col-8 dashboard-card">
           <h2>Dashboard: Chapter Completed</h2>
           <p><span class="pill">${course.level}</span><span class="pill">${chapter.title}</span></p>
           <p>Student: <strong>${state.studentName ? escapeHtml(state.studentName) : "Learner"}</strong></p>
@@ -660,7 +320,7 @@
             const isComplete = progress.completed;
             const actionText = isComplete ? "Continue" : (progress.completedLessons.length > 0 || progress.quiz.active ? "Continue" : "Start");
             return `
-              <div style="margin-bottom:16px;">
+              <div class="chapter-card">
                 <h3>${escapeHtml(chapter.title)}</h3>
                 <p class="muted">${progress.completedLessons.length}/${chapter.lessons.length} lessons completed</p>
                 <button class="button ${unlocked ? "" : "secondary"} chapter-select-btn" data-chapter="${index}" ${unlocked ? "" : "disabled"}>
